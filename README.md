@@ -206,7 +206,7 @@ The workflow needs no write permission: the pull requests are opened by Qualor's
 | `server-url`    | required                | Your Qualor server, for example `https://qualor.example.com`.                                                |
 | `token`         | required                | A project analysis token. Pass it from a secret.                                                             |
 | `project-key`   |                         | The Qualor project key. Default: `project.key` in `qualor.yml`, else the repository (`owner/repo`).          |
-| `scanner-image` | `qualor/scanner:0.18.0` | The image the `qualor` binary is copied from. Use a mirror here if you cannot pull from Docker Hub.         |
+| `scanner-image` | `qualor/scanner:0.18.1` | The image the `qualor` binary is copied from. Use a mirror here if you cannot pull from Docker Hub.         |
 | `args`          |                         | More `qualor fix` options, for example `--max 3`. Split at blanks on purpose: quotes are not interpreted. |
 
 The token reaches only the step that runs `qualor fix`, and is never written to `GITHUB_ENV`.
@@ -227,9 +227,9 @@ in [qualor.dev/docs/github](https://qualor.dev/docs/github).
 
 ## Versions
 
-The action's version follows Qualor's: `v0.18.0` runs `qualor/scanner:0.18.0`. `@v0.18` follows
+The action's version follows Qualor's: `v0.18.1` runs `qualor/scanner:0.18.1`. `@v0.18` follows
 the 0.18 patch releases and `@v0` the latest release. Pick the version that matches your Qualor
-server, or pin a full version (`@v0.18.0`) to control every update.
+server, or pin a full version (`@v0.18.1`) to control every update.
 
 ## Licence
 
