@@ -22,7 +22,7 @@ accepts the change.
     fetch-depth: 0
     persist-credentials: false
     ref: ${{ github.event.pull_request.head.sha || github.sha }}
-- uses: qualor-dev/scan-action@v0.19
+- uses: qualor-dev/scan-action@v0.20
   with:
     server-url: ${{ vars.QUALOR_URL }}
     token: ${{ secrets.QUALOR_TOKEN }}
@@ -63,7 +63,7 @@ jobs:
           persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       # Install dependencies (JavaScript, TypeScript, Go) or build (Java) here, before the scan.
-      - uses: qualor-dev/scan-action@v0.19
+      - uses: qualor-dev/scan-action@v0.20
         with:
           server-url: ${{ vars.QUALOR_URL }}
           token: ${{ secrets.QUALOR_TOKEN }}
@@ -121,7 +121,7 @@ around it:
     key: qualor-trivy-db-${{ github.run_id }}
     restore-keys: qualor-trivy-db-
 - run: mkdir -p .qualor/trivy && chmod 0777 .qualor/trivy
-- uses: qualor-dev/scan-action@v0.19
+- uses: qualor-dev/scan-action@v0.20
   with:
     server-url: ${{ vars.QUALOR_URL }}
     token: ${{ secrets.QUALOR_TOKEN }}
@@ -146,7 +146,7 @@ Qualor analyses C# inside your build, so C# projects use the `dotnet` action ins
 `qualor dotnet begin`, your build and `qualor dotnet end` in the `qualor/scanner-dotnet` image:
 
 ```yaml
-- uses: qualor-dev/scan-action/dotnet@v0.19
+- uses: qualor-dev/scan-action/dotnet@v0.20
   with:
     server-url: ${{ vars.QUALOR_URL }}
     token: ${{ secrets.QUALOR_TOKEN }}
@@ -199,7 +199,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - uses: qualor-dev/scan-action/fix@v0.19
+      - uses: qualor-dev/scan-action/fix@v0.20
         with:
           server-url: ${{ vars.QUALOR_URL }}
           token: ${{ secrets.QUALOR_TOKEN }}
@@ -212,7 +212,7 @@ The workflow needs no write permission: the pull requests are opened by Qualor's
 | `server-url`    | required                | Your Qualor server, for example `https://qualor.example.com`.                                                |
 | `token`         | required                | A project analysis token. Pass it from a secret.                                                             |
 | `project-key`   |                         | The Qualor project key. Default: `project.key` in `qualor.yml`, else the repository (`owner/repo`).          |
-| `scanner-image` | `qualor/scanner:0.19.0` | The image the `qualor` binary is copied from. Use a mirror here if you cannot pull from Docker Hub.         |
+| `scanner-image` | `qualor/scanner:0.20.0` | The image the `qualor` binary is copied from. Use a mirror here if you cannot pull from Docker Hub.         |
 | `args`          |                         | More `qualor fix` options, for example `--max 3`. Split at blanks on purpose: quotes are not interpreted. |
 
 The token reaches only the step that runs `qualor fix`, and is never written to `GITHUB_ENV`.
@@ -233,9 +233,9 @@ in [qualor.dev/docs/github](https://qualor.dev/docs/github).
 
 ## Versions
 
-The action's version follows Qualor's: `v0.19.0` runs `qualor/scanner:0.19.0`. `@v0.19` follows
-the 0.19 patch releases and `@v0` the latest release. Pick the version that matches your Qualor
-server, or pin a full version (`@v0.19.0`) to control every update.
+The action's version follows Qualor's: `v0.20.0` runs `qualor/scanner:0.20.0`. `@v0.20` follows
+the 0.20 patch releases and `@v0` the latest release. Pick the version that matches your Qualor
+server, or pin a full version (`@v0.20.0`) to control every update.
 
 ## Licence
 
