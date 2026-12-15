@@ -1,20 +1,32 @@
 # Qualor scan
 
-Runs [Qualor](https://qualor.dev) code quality and security analysis in GitHub Actions. The action
-scans your repository with the `qualor/scanner` image, uploads the analysis to your own Qualor
-server and fails the step when the quality gate fails.
+Run quality gates on branches and pull requests with Qualor, a self-hosted SonarQube alternative.
+Community includes both checks free for commercial use, with no limit on lines of code.
 
-On pull requests, Qualor's GitHub App posts a check run, review comments on the changed lines and a
-summary comment, and with AI review on, the AI reviewer's threads. You connect the App once in Qualor; the workflow itself needs no write
-permission. See [qualor.dev/docs/github](https://qualor.dev/docs/github).
+This action scans your repository with `qualor/scanner`, sends the results to your own Qualor
+server and fails the step if the quality gate fails.
+
+[Set up the server](https://qualor.dev/docs/quick-start?utm_source=github&utm_medium=referral&utm_campaign=action) ·
+[Compare with SonarQube](https://qualor.dev/sonarqube-alternative?utm_source=github&utm_medium=referral&utm_campaign=action) ·
+[See a real pull request review](https://github.com/qualor-dev/invoices-demo/pull/2#discussion_r4400363157) ·
+[Plans and pricing](https://qualor.dev/enterprise?utm_source=github&utm_medium=referral&utm_campaign=action#pricing)
+
+On pull requests, Qualor's GitHub App posts a check run, comments on changed lines and a summary.
+If you enable AI review, it also posts the reviewer's threads. You connect the App once in Qualor.
+The workflow itself needs no write permission. See [GitHub setup](https://qualor.dev/docs/github).
 
 With [Task check](https://qualor.dev/docs/task-check) on, the summary comment shows which
-requirements of the linked issue the pull request implements and tests.
+requirements of the linked issue the pull request implements and tests. AI review and Task check
+use your own model and never fail the gate.
 [Test protection](https://qualor.dev/docs/test-protection) needs no setup: when a pull request
 switches off tests, silences findings or narrows the analysis, the default gate fails until a person
 accepts the change.
 
 ## Usage
+
+First create a project on a Qualor server your runner can reach. Save its URL as the Actions
+variable `QUALOR_URL` and a project analysis token as the Actions secret `QUALOR_TOKEN` under
+**Settings → Secrets and variables → Actions**. Then add these steps to your job:
 
 ```yaml
 - uses: actions/checkout@v5
@@ -27,13 +39,6 @@ accepts the change.
     server-url: ${{ vars.QUALOR_URL }}
     token: ${{ secrets.QUALOR_TOKEN }}
 ```
-
-In the repository (or organisation), under **Settings → Secrets and variables → Actions**, add:
-
-| Kind     | Name           | Value                                                        |
-| -------- | -------------- | ------------------------------------------------------------ |
-| Variable | `QUALOR_URL`   | Your Qualor server, for example `https://qualor.example.com` |
-| Secret   | `QUALOR_TOKEN` | A project analysis token from Qualor                         |
 
 The project key defaults to the repository (`owner/repo`); set `project.key` in `qualor.yml` or the
 `project-key` input to use another one.

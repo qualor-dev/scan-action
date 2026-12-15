@@ -1,5 +1,5 @@
 name: Qualor scan
-description: Quality gate, test protection, AI review and task checks on your own Qualor server
+description: Run free quality gates on branches and pull requests with self-hosted Qualor
 author: Qualor
 branding:
   icon: shield
